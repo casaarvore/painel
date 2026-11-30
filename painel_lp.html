@@ -150,42 +150,42 @@
   <header class="top">
     <span class="eyebrow">Territórios Conectados</span>
     <h1>Painel de chamados do suporte</h1>
-    <p>Conversas de WhatsApp do canal de suporte, 15 de maio a 16 de novembro de 2026. Atualizado em 16/11/2026.</p>
-    <p style="font-size:13px;color:var(--ink-2);margin-top:6px;max-width:64ch;line-height:1.5">Apenas 1 chamado permanece em aberto (acesso/cadastro pendente no UNICEF em Caucaia/CE). Três chamados foram encerrados por falta de retorno do usuário.</p>
+    <p>Conversas de WhatsApp do canal de suporte, 15 de maio a 16 de novembro de 2026. Situação dos chamados atualizada em 30/11/2026.</p>
+    <p style="font-size:13px;color:var(--ink-2);margin-top:6px;max-width:64ch;line-height:1.5">Nenhum chamado permanece em aberto: o último pendente (acesso/cadastro no UNICEF, em Caucaia/CE) foi fechado. Três chamados foram encerrados por falta de retorno do usuário.</p>
   </header>
 
   <div class="kpis">
     <div class="kpi">
       <span class="label">Total de chamados</span>
-      <span class="value">42</span>
+      <span class="value">52</span>
       <span class="sub">conversas únicas</span>
     </div>
     <div class="kpi good">
       <span class="label">Fechados</span>
-      <span class="value">41</span>
-      <span class="sub">98% do total</span>
+      <span class="value">52</span>
+      <span class="sub">100% do total</span>
     </div>
     <div class="kpi warn">
       <span class="label">Em aberto</span>
-      <span class="value">1</span>
-      <span class="sub">2% do total</span>
+      <span class="value">0</span>
+      <span class="sub">0% do total</span>
     </div>
     <div class="kpi">
       <span class="label">Município c/ mais chamados</span>
       <span class="value" style="font-size:19px">Lagoa de Velhos/RN</span>
-      <span class="sub">13 chamados</span>
+      <span class="sub">13 chamados (entre os municípios informados)</span>
     </div>
   </div>
 
   <div class="row2">
     <div class="panel">
       <h2>Chamados por situação</h2>
-      <p class="cap">Os 42 chamados, por estado atual</p>
+      <p class="cap">Os 52 chamados, por estado atual</p>
       <div class="hbar-list" id="chart-situacao"></div>
     </div>
     <div class="panel">
       <h2>Chamados por categoria</h2>
-      <p class="cap">Os 42 chamados, todas as situações</p>
+      <p class="cap">Os 52 chamados, todas as situações</p>
       <div class="hbar-list" id="chart-categoria"></div>
       <div class="legend" id="legend-categoria"></div>
     </div>
@@ -193,13 +193,13 @@
 
   <div class="panel">
     <h2>Chamados por município</h2>
-    <p class="cap">Os 42 chamados, todas as situações — ordenado do maior volume ao menor</p>
+    <p class="cap">Os 52 chamados, todas as situações — ordenado do maior volume ao menor</p>
     <div class="hbar-list" id="chart-municipio"></div>
   </div>
 
   <div class="panel">
     <h2>Consulta de chamados</h2>
-    <p class="cap">Os 42 chamados — filtre por situação, categoria ou busque por nome, telefone ou município</p>
+    <p class="cap">Os 52 chamados (inclui 1 linha-resumo com 10 correções de certificado) — filtre por situação, categoria ou busque por nome, telefone ou município</p>
     <div class="filters">
       <select id="filterStatus" aria-label="Filtrar por situação">
         <option value="todos">Todas as situações</option>
@@ -236,8 +236,8 @@
   </div>
 
   <footer class="note">
-    <strong>Fonte:</strong> exportações de WhatsApp do canal de suporte do Passaporte para Aprendizagem (Learning Passport Brasil), consolidadas com o relatório anterior (15/05–21/07). Os telefones de Márcia (Sec. Educação de Pedro Avelino) e de Donivaldo Sousa da Silva (coordenador de Lagoa de Velhos) reúnem vários beneficiários repassados por eles — cada um conta como um chamado. A tabela de consulta acima cobre os 42 chamados (abertos e fechados); use os filtros para cruzar situação, categoria e busca livre. Painel estático: não se atualiza sozinho quando a planilha muda.
-    <br><br>&copy; 2026 Casa Árvore · <b>Territórios Conectados</b> · rev.8 (16/11/2026)
+    <strong>Fonte:</strong> exportações de WhatsApp do canal de suporte do Passaporte para Aprendizagem (Learning Passport Brasil), consolidadas com o relatório anterior (15/05–21/07). Os telefones de Márcia (Sec. Educação de Pedro Avelino) e de Donivaldo Sousa da Silva (coordenador de Lagoa de Velhos) reúnem vários beneficiários repassados por eles — cada um conta como um chamado. A tabela de consulta acima cobre os 52 chamados (abertos e fechados); use os filtros para cruzar situação, categoria e busca livre. Painel estático: não se atualiza sozinho quando a planilha muda.
+    <br><br>&copy; 2026 Casa Árvore · <b>Territórios Conectados</b> · rev.10 (30/11/2026)
   </footer>
 
 </div>
@@ -249,22 +249,22 @@
   "use strict";
 
   var situacao = [
-    {label:"Fechado / Resolvido", value:38, color:"var(--good)"},
+    {label:"Fechado / Resolvido", value:49, color:"var(--good)"},
     {label:"Encerrado sem retorno", value:3, color:"var(--muted)"},
-    {label:"Em aberto (UNICEF)", value:1, color:"var(--serious)"}
+    {label:"Em aberto", value:0, color:"var(--serious)"}
   ];
 
   var categoria = [
     {label:"Acesso/cadastro", value:26, color:"var(--cat-1)"},
-    {label:"Certificado", value:10, color:"var(--cat-2)"},
+    {label:"Certificado", value:20, color:"var(--cat-2)"},
     {label:"Dúvida/outro", value:5, color:"var(--cat-3)"},
     {label:"Bloqueio de atividade", value:1, color:"var(--cat-4)"}
   ];
 
   var municipio = [
+    {label:"Não informado", value:16},
     {label:"Lagoa de Velhos/RN", value:13},
     {label:"Caucaia/CE", value:9},
-    {label:"Não informado", value:6},
     {label:"Extremoz/RN", value:5},
     {label:"Touros/RN", value:3},
     {label:"Bequimão/MA", value:2},
@@ -274,6 +274,18 @@
   ];
 
   var chamados = [
+    {
+      "nome": "Lote — 10 correções de certificados",
+      "tel": "—",
+      "mun": "—",
+      "categoria": "Certificado",
+      "situ": "good",
+      "situLbl": "Fechado",
+      "pendente": null,
+      "dias": 0,
+      "qtd": 10,
+      "detalhe": "10 chamados de correção de certificados, já fechados (registrados em bloco em 30/11/2026, sem detalhamento individual)."
+    },
     {
       "nome": "Melina",
       "tel": "+55 84 8143-7374",
@@ -345,11 +357,11 @@
       "tel": "+55 84 9819-05310",
       "mun": "Caucaia/CE",
       "categoria": "Acesso/cadastro",
-      "situ": "serious",
-      "situLbl": "Em aberto (UNICEF)",
-      "pendente": "Suporte/UNICEF",
-      "dias": 3,
-      "detalhe": "Chamado aberto na UNICEF em 13/11/2026 para problema de acesso/cadastro. Aguardando retorno do suporte UNICEF."
+      "situ": "good",
+      "situLbl": "Fechado",
+      "pendente": null,
+      "dias": 0,
+      "detalhe": "Chamado aberto na UNICEF em 13/11/2026 para problema de acesso/cadastro. Atualização 30/11/2026: chamado fechado. Resolvido."
     },
     {
       "nome": "Donivaldo Sousa da Silva (hub — coordenador geral de Lagoa de Velhos/RN)",
@@ -888,7 +900,8 @@
       filtered.forEach(function(a){ tbody.appendChild(buildRow(a)); });
     }
 
-    countLine.innerHTML = "Mostrando <strong>" + filtered.length + "</strong> de <strong>" + chamados.length + "</strong> chamados";
+    function soma(l){ return l.reduce(function(s,a){ return s + (a.qtd || 1); }, 0); }
+    countLine.innerHTML = "Mostrando <strong>" + soma(filtered) + "</strong> de <strong>" + soma(chamados) + "</strong> chamados";
   }
 
   elStatus.addEventListener("change", applyFilters);
